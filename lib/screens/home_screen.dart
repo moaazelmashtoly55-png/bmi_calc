@@ -1,7 +1,18 @@
+import 'package:bmi_calc/screens/result_screen.dart';
 import 'package:flutter/material.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  bool isMale = false;
+  int slider = 150;
+  int weight = 60;
+  int age = 21;
 
   @override
   Widget build(BuildContext context) {
@@ -18,57 +29,74 @@ class HomeScreen extends StatelessWidget {
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
+
+              //-------------------cont male----------------
               children: [
-                Expanded(
-                  child: Container(
-                    width: 155,
-                    height: 180,
-                    decoration: BoxDecoration(
-                      color: Color(0xff24263B),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Column(
-                      children: [
-                        Icon(Icons.male, size: 130, color: Colors.white),
-                        Text(
-                          "male",
-                          style: TextStyle(
-                            color: Color(0xff8B8C9E),
-                            fontSize: 20,
-                            fontWeight: FontWeight.w400,
+                InkWell(
+                  onTap: () {
+                    setState(() {
+                      isMale = true;
+                    });
+                  },
+                  child: Expanded(
+                    child: Container(
+                      width: 155,
+                      height: 180,
+                      decoration: BoxDecoration(
+                        color: isMale ? (Colors.blue) : Color(0xff24263B),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Column(
+                        children: [
+                          Icon(Icons.male, size: 130, color: Colors.white),
+                          Text(
+                            "male",
+                            style: TextStyle(
+                              color: Color.fromARGB(255, 255, 255, 255),
+                              fontSize: 20,
+                              fontWeight: FontWeight.w400,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
                 SizedBox(width: 10),
-                Expanded(
-                  child: Container(
-                    width: 155,
-                    height: 180,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
-                      color: Color(0xff24263B),
-                    ),
-                    child: Column(
-                      children: [
-                        Icon(Icons.female, size: 130, color: Colors.white),
-                        Text(
-                          "female",
-                          style: TextStyle(
-                            color: Color(0xff8B8C9E),
-                            fontSize: 20,
+                //----------------------cont female-----------------------------
+                InkWell(
+                  onTap: () {
+                    setState(() {
+                      isMale = false;
+                    });
+                  },
+                  child: Expanded(
+                    child: Container(
+                      width: 155,
+                      height: 180,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        color: isMale ? Color(0xff24263B) : Color(0xffE83D67),
+                      ),
+                      child: Column(
+                        children: [
+                          Icon(Icons.female, size: 130, color: Colors.white),
+                          Text(
+                            "female",
+                            style: TextStyle(
+                              color: Color.fromARGB(255, 255, 255, 255),
+                              fontSize: 20,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ],
             ),
             SizedBox(height: 25),
-            //-------------------containar 2-----------------------
+            //-------------------containar height-----------------------
             Container(
               width: double.infinity,
               height: 220,
@@ -76,9 +104,10 @@ class HomeScreen extends StatelessWidget {
                 color: Color(0xff333244),
                 borderRadius: BorderRadius.circular(12),
               ),
+
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  SizedBox(height: 25),
                   Text(
                     "Height",
                     style: TextStyle(
@@ -87,11 +116,12 @@ class HomeScreen extends StatelessWidget {
                       fontWeight: FontWeight.w300,
                     ),
                   ),
+                  SizedBox(height: 6),
                   Text.rich(
                     TextSpan(
                       children: [
                         TextSpan(
-                          text: "150",
+                          text: slider.toString(),
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 40,
@@ -110,18 +140,24 @@ class HomeScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-
+                  SizedBox(height: 20),
+                  //-----------------slider----------
                   Slider(
                     min: 0,
                     max: 300,
-                    value: 150,
-                    onChanged: (value) {},
+                    value: slider.toDouble(),
+                    onChanged: (value) {
+                      setState(() {
+                        slider = value.toInt();
+                      });
+                    },
                     activeColor: Color(0xffE83D67),
                   ),
                 ],
               ),
             ),
-            SizedBox(height: 29), //---------------------------------------
+            SizedBox(height: 29),
+            //--------------------cont weight-------------------
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
 
@@ -147,7 +183,7 @@ class HomeScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          "60",
+                          weight.toString(),
                           style: TextStyle(
                             fontSize: 40,
                             fontWeight: FontWeight.w700,
@@ -158,30 +194,58 @@ class HomeScreen extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
-                            Container(
-                              width: 40,
-                              height: 42,
-                              decoration: BoxDecoration(
-                                color: const Color.fromARGB(255, 127, 127, 127),
-                                borderRadius: BorderRadius.circular(100),
-                              ),
-                              child: Icon(
-                                Icons.remove,
-                                color: Colors.white,
-                                size: 32,
+                            InkWell(
+                              onTap: () {
+                                if (weight > 0) {
+                                  setState(() {
+                                    weight--;
+                                  });
+                                }
+                              },
+                              child: Container(
+                                width: 40,
+                                height: 42,
+
+                                decoration: BoxDecoration(
+                                  color: const Color.fromARGB(
+                                    255,
+                                    127,
+                                    127,
+                                    127,
+                                  ),
+                                  borderRadius: BorderRadius.circular(100),
+                                ),
+
+                                child: Icon(
+                                  Icons.remove,
+                                  color: Colors.white,
+                                  size: 32,
+                                ),
                               ),
                             ),
-                            Container(
-                              width: 40,
-                              height: 42,
-                              decoration: BoxDecoration(
-                                color: const Color.fromARGB(255, 127, 127, 127),
-                                borderRadius: BorderRadius.circular(100),
-                              ),
-                              child: Icon(
-                                Icons.add,
-                                color: Colors.white,
-                                size: 32,
+                            InkWell(
+                              onTap: () {
+                                setState(() {
+                                  weight++;
+                                });
+                              },
+                              child: Container(
+                                width: 40,
+                                height: 42,
+                                decoration: BoxDecoration(
+                                  color: const Color.fromARGB(
+                                    255,
+                                    127,
+                                    127,
+                                    127,
+                                  ),
+                                  borderRadius: BorderRadius.circular(100),
+                                ),
+                                child: Icon(
+                                  Icons.add,
+                                  color: Colors.white,
+                                  size: 32,
+                                ),
                               ),
                             ),
                           ],
@@ -190,7 +254,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                //---------------------------------------------------------
+                //-------------------------cont age--------------------------------
                 SizedBox(width: 10),
                 Expanded(
                   child: Container(
@@ -213,7 +277,7 @@ class HomeScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          "21",
+                          age.toString(),
                           style: TextStyle(
                             fontSize: 40,
                             fontWeight: FontWeight.w700,
@@ -224,30 +288,56 @@ class HomeScreen extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
-                            Container(
-                              width: 40,
-                              height: 42,
-                              decoration: BoxDecoration(
-                                color: const Color.fromARGB(255, 127, 127, 127),
-                                borderRadius: BorderRadius.circular(100),
-                              ),
-                              child: Icon(
-                                Icons.remove,
-                                color: Colors.white,
-                                size: 32,
+                            InkWell(
+                              onTap: () {
+                                if (age > 0) {
+                                  setState(() {
+                                    age--;
+                                  });
+                                }
+                              },
+                              child: Container(
+                                width: 40,
+                                height: 42,
+                                decoration: BoxDecoration(
+                                  color: const Color.fromARGB(
+                                    255,
+                                    127,
+                                    127,
+                                    127,
+                                  ),
+                                  borderRadius: BorderRadius.circular(100),
+                                ),
+                                child: Icon(
+                                  Icons.remove,
+                                  color: Colors.white,
+                                  size: 32,
+                                ),
                               ),
                             ),
-                            Container(
-                              width: 40,
-                              height: 42,
-                              decoration: BoxDecoration(
-                                color: const Color.fromARGB(255, 127, 127, 127),
-                                borderRadius: BorderRadius.circular(100),
-                              ),
-                              child: Icon(
-                                Icons.add,
-                                color: Colors.white,
-                                size: 32,
+                            InkWell(
+                              onTap: () {
+                                setState(() {
+                                  age++;
+                                });
+                              },
+                              child: Container(
+                                width: 40,
+                                height: 42,
+                                decoration: BoxDecoration(
+                                  color: const Color.fromARGB(
+                                    255,
+                                    127,
+                                    127,
+                                    127,
+                                  ),
+                                  borderRadius: BorderRadius.circular(100),
+                                ),
+                                child: Icon(
+                                  Icons.add,
+                                  color: Colors.white,
+                                  size: 32,
+                                ),
                               ),
                             ),
                           ],
@@ -261,17 +351,34 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: Container(
-        alignment: Alignment.center,
-        width: double.infinity,
-        height: 100,
-        decoration: BoxDecoration(color: Color(0xffE83D67)),
-        child: Text(
-          "Calculate",
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 32,
-            fontWeight: FontWeight.w600,
+      bottomNavigationBar: InkWell(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) =>
+                  ResultScreen(height: slider, weight: weight),
+            ),
+          );
+        },
+        child: Container(
+          alignment: Alignment.center,
+          width: double.infinity,
+          height: 100,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.only(
+              topRight: Radius.circular(40),
+              topLeft: Radius.circular(40),
+            ),
+            color: Color(0xffE83D67),
+          ),
+          child: Text(
+            "Calculate",
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 32,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       ),
